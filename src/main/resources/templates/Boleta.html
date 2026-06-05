@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boletas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+  
+</head>
+<body class="bg-light">
+
+  <div class="container mt-5">
+    <h1 class="mb-4 text-center">Registro de boletas</h1>
+
+    <!-- Formulario -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">Agregar Boletas</div>
+      <div class="card-body">
+        <form th:action="@{/web/boleta/guardar}" method="post" th:object="${boleta}">
+          <div class="mb-3">
+            <label for="num_sucursal" class="form-label">Número de Boleta</label>
+			<input type="number" class="form-control" th:field="*{nroBoleta}" required>
+		</div>
+
+		  <div class="mb-3">
+		  	<label class="form-label">Dirección Matriz</label>
+		  	<input type="text" class="form-control" th:field="*{direccionMatriz}" required>
+		  </div>
+		  
+		  	<div class="mb-3">
+			<label class="form-label">Numero de sucursal</label>
+				<select class="form-select" th:field="*{numSucursal}">
+					<option value="">--Seleccionar numero de la sucursal--</option>
+					<option 	th:each="s : ${comboSucursal}"
+								th:value="${s.numSucursal}"
+								th:text="${s.numSucursal}"
+					></option>
+				</select>
+			</div>
+				  
+			<div class="mb-3">
+				<label class="form-label">Número de Caja</label>
+				<input type="number" class="form-control" th:field="*{numCaja}" required>
+			</div>
+			
+			<div class="mb-3">
+				<label class="form-label">Fecha de Emisión</label>
+				<input type="date" class="form-control" th:field="*{fechaEmision}" required>
+			</div>
+			
+			<div class="mb-3">
+				<label class="form-label">Número Transacción</label>
+				<input type="number" class="form-control" th:field="*{nroTrans}" required>
+			</div>
+			
+			<div class="mb-3">
+				<label class="form-label">Código Regalo</label>
+				<input type="number" class="form-control" th:field="*{codRegalo}">
+			</div>
+			
+			<div class="mb-3">
+				<label class="form-label">Tarjeta Ripley</label>
+				<select class="form-select" th:field="*{codAut}">
+					<option value="">--Seleccionar Tarjeta--</option>
+					<option 	th:each="t : ${comboTarjetaRipley}"
+							 	th:value="${t.codAut}"
+							 	th:text="${t.codAut}">
+					</option>
+				</select>
+			</div>
+			
+			<div class="mb-3">
+				<label class="form-label">Ruc del cliente</label>
+				<select class="form-select" th:field="*{rucCliente}">
+					<option value="">--Seleccionar Ruc del cliente--</option>
+					<option 	th:each="c : ${comboCliente}" 
+								th:value="${c.rucCliente}" 
+								th:text="${c.rucCliente}">
+					</option>
+				</select>
+			</div>
+			
+			<div class="mb-3">
+				<label class="form-label">Documento Referenciado</label>
+				<select class="form-select" th:field="*{nroOc}">
+					<option value="">--Seleccionar documento referenciado--</option>
+					<option 	th:each="d : ${comboDocReferenciados}"
+								th:value="${d.nroOc}"
+								th:text="${d.nroOc}">
+					</option>
+				</select>
+			</div>
+				
+          <button type="submit" class="btn btn-success">Guardar</button>
+        </form>
+      </div>
+    </div>
+	
+    <!-- Listado -->
+    <div class="card">
+      <div class="card-header bg-secondary text-white">Lista de boletas</div>
+      <div class="card-body">
+        <table class="table table-bordered table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>N° Boleta</th>
+              <th>RUC Cliente</th>
+			  <th>Fecha Emisión</th>
+			  <th>Número de Caja</th>
+			  <th>Número de Transaccion</th>
+			  <th>Direc. Matriz</th>
+			  <th>Codigo Regalo</th>
+			  <th>Número de Sucursal</th>
+			  <th>Tarjeta Ripley</th>
+			  <th>Documento Referenciado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="lista : ${listaBoleta}">
+              <td th:text="${lista.nroBoleta}"></td>
+              <td th:text="${lista.rucCliente.rucCliente}"></td>
+			  <td th:text="${lista.fechaEmision}"></td>
+			  <td th:text="${lista.numCaja}"></td>
+			  <td th:text="${lista.nroTrans}"></td>
+			  <td th:text="${lista.direccionMatriz}"></td>
+			  <td th:text="${lista.codRegalo}"></td>
+			  <td th:text="${lista.numSucursal.numSucursal}"></td>
+			  <td th:text="${lista.codAut.codAut}"></td>
+			  <td th:text="${lista.nroOc.nroOc}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-3 text-center">
+	  <a href="/web/inicio" class="btn btn-outline-primary">Volver al Inicio</a>
+    </div>
+  </div>
+
+</body>
+</html>

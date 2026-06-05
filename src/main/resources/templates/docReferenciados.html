@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de Documentos Referenciados</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container mt-5">
+    <h1 class="mb-4 text-center">Gestión de Documentos Referenciados</h1>
+
+    <!-- Formulario -->
+    <div class="card mb-4">
+      <div class="card-header bg-info text-white">Agregar Documento</div>
+      <div class="card-body">
+        <form th:action="@{/web/docReferenciados/guardar}" method="post" th:object="${docReferenciado}">
+          <div class="mb-3">
+            <label for="nro_oc" class="form-label">Numero de orden de compra</label>
+            <input type="text" class="form-control" th:field="*{nroOc}" id="nro_oc" name="nro_oc" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="tipo_documento" class="form-label">Tipo de documento</label>
+            <input type="text" class="form-control" th:field="*{tipoDocumento}" id="tipo_Documento" name="tipo_Documento" required>
+          </div>
+			
+		  <div class="mb-3">
+		    <label for="fecha_oc" class="form-label">Fecha</label>
+		    <input type="date" class="form-control" th:field="*{fechaOc}" id="fecha_oc" name="fecha_oc" required>
+		  </div>
+		  
+          <button type="submit" class="btn btn-success">Guardar</button>
+        </form>
+      </div>
+    </div>
+	
+	
+
+    <!-- Listado -->
+    <div class="card">
+      <div class="card-header bg-secondary text-white">Listado de Documentos Referenciados</div>
+      <div class="card-body">
+        <table class="table table-bordered table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Numero de orden de compra</th>
+              <th>Tipo de documento</th>
+			  <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="fila : ${listaDocReferens}">
+              <td th:text="${fila.nroOc}"></td>
+              <td th:text="${fila.tipoDocumento}"></td>
+			  <td th:text="${fila.fechaOc}"></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-3 text-center">
+	  <a href="/web/inicio" class="btn btn-outline-info">Volver al Inicio</a>
+    </div>
+  </div>
+
+</body>
+</html>
